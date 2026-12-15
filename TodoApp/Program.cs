@@ -7,7 +7,7 @@ static void AddTask(List<Task> tasks, string title)
     tasks.Add(new Task
     {
         Id = tasks.Count + 1,
-        Title = title,
+        Title = title.Trim(),
         Done = false
     });
 }
