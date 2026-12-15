@@ -2,6 +2,8 @@
 AddTask(tasks, "Первая задача", Priority.Medium);
 Console.WriteLine($"Задач добавлено: {tasks.Count}");
 
+MarkDone(tasks, 1);
+Console.WriteLine($"Задача 1 выполнена: {tasks[0].Done}");
 static void AddTask(List<Task> tasks, string title, Priority priority)
 {
     tasks.Add(new Task
@@ -13,6 +15,13 @@ static void AddTask(List<Task> tasks, string title, Priority priority)
     });
 }
 
+static void MarkDone(List<Task> tasks, int id)
+{
+    var task = tasks.FirstOrDefault(t => t.Id == id);
+    if (task is null)
+        throw new ArgumentException($"Задача с Id={id} не найдена.");
+    task.Done = true;
+}
 enum Priority
 {
     High,
